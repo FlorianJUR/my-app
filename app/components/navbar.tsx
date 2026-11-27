@@ -1,4 +1,8 @@
-export function Navbar() {
+import { getCurrentUser } from "../lib/auth";
+
+export async function Navbar() {
+  const user = await getCurrentUser();
+
   return (
     <nav className="bg bg-gray-800 text-white p-4">
       <ul className="flex space-x-4">
@@ -18,7 +22,7 @@ export function Navbar() {
           </a>
         </li>
         <li className="ml-auto">
-          <a href="/Login">Login</a>
+          {user ? <span>{user}</span> : <a href="/Login">Login</a>}
         </li>
       </ul>
     </nav>
